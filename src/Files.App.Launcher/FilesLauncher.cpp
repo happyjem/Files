@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <algorithm>
+#include <cwctype>
 #include <exdisp.h>
 #include <iostream>
 #include <objbase.h>
@@ -278,8 +279,8 @@ size_t strifind(const std::wstring& strHaystack, const std::wstring& strNeedle)
 
 bool comparei(std::wstring stringA, std::wstring stringB)
 {
-	transform(stringA.begin(), stringA.end(), stringA.begin(), std::toupper);
-	transform(stringB.begin(), stringB.end(), stringB.begin(), std::toupper);
+	std::transform(stringA.begin(), stringA.end(), stringA.begin(), [](wchar_t c) { return static_cast<wchar_t>(std::towlower(c)); });
+	std::transform(stringB.begin(), stringB.end(), stringB.begin(), [](wchar_t c) { return static_cast<wchar_t>(std::towlower(c)); });
 
 	return (stringA == stringB);
 }
